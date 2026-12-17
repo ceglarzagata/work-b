@@ -32,4 +32,19 @@ describe("booking interactions", () => {
     expect(await screen.findByRole("heading", { name: "Moje rezerwacje" })).toBeInTheDocument();
     expect(screen.getByText("Przegląd budżetu")).toBeInTheDocument();
   });
+
+  it("shows the plain-language hint when no room is selected", () => {
+    render(<BookingPage />);
+
+    expect(screen.getByRole("heading", { name: "Wybierz salę" })).toBeInTheDocument();
+    expect(screen.getByText("Wybierz salę z listy. Zobaczysz, kiedy jest wolna.")).toBeInTheDocument();
+    expect(screen.queryByText("Wybierz salę z listy, aby zobaczyć dostępność i zarezerwować termin.")).not.toBeInTheDocument();
+  });
+
+  it("shows a plain-language placeholder in the meeting title field", async () => {
+    render(<BookingPage />);
+    fireEvent.click(screen.getByRole("button", { name: "Wybierz Wisła" }));
+
+    expect(await screen.findByLabelText("Tytuł spotkania")).toHaveAttribute("placeholder", "Np. Spotkanie zespołu");
+  });
 });
